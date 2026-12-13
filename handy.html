@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handy 1.2.0 — Fast Hard-Surface Modelling Tools for Blender</title>
+<meta name="description" content="Handy 1.2.0 for Blender arrives January 1st: CAD-grade Smart Loft, Smart Clean and the Handy Pie Menu. Join the waitlist. Blender 4.0 and newer.">
+<link rel="canonical" href="https://eidosedgestudio.com/MatricX-Pro-Page/handy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eidos Edge">
+<meta property="og:url" content="https://eidosedgestudio.com/MatricX-Pro-Page/handy.html">
+<meta property="og:title" content="Handy 1.2.0 — Coming January 1st">
+<meta property="og:description" content="Fast hard-surface modelling tools for Blender. No bloat.">
+<meta property="og:image" content="https://eidosedgestudio.com/MatricX-Pro-Page/assets/handy-hero.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="Handy, the hard-surface god mode for Blender.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://eidosedgestudio.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="https://eidosedgestudio.com/logo.png">
+<link rel="apple-touch-icon" href="https://eidosedgestudio.com/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --panel-hover: #1a1a1a;
+  --line: #2a2a2a;
+  --text: #d1d1d1;
+  --muted: #a0a0a0;
+  --head: #ffffff;
+  --accent: #b366e6;
+  --accent-hover: #c98af2;
+  --code: #dfb2ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+.page { max-width: 1040px; margin: 0 auto; padding: 0 20px 80px; }
+b, strong { color: #f0f0f0; font-weight: 600; }
+
+/* Typography */
+h1, h2, h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; color: var(--head); letter-spacing: 0.5px; line-height: 1.1; }
+p { margin-bottom: 16px; }
+.kicker {
+  color: var(--code); font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.kicker::before { content: ""; display: block; width: 20px; height: 2px; background: var(--code); }
+.kicker.center { justify-content: center; }
+.code-text { color: var(--code); }
+.accent-text { color: var(--accent); }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head h2 { font-size: clamp(30px, 4.4vw, 42px); margin-bottom: 14px; }
+.section-head p { color: #888; max-width: 620px; margin: 0 auto; }
+section { padding: 84px 0; border-top: 1px solid var(--line); }
+section.hero { border-top: none; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(10,10,10,.86); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--head); text-decoration: none; font-family: 'Anton', Impact, sans-serif; font-size: 20px; letter-spacing: .5px; }
+.brand img { width: 30px; height: 30px; border-radius: 6px; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { color: #9a9a9a; text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav a:hover { color: var(--head); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+  background: var(--accent); color: #000;
+  font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: .3px;
+  padding: 18px 36px; border-radius: 4px; text-decoration: none;
+  transition: all 0.2s ease; border: none; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(179, 102, 230, 0.3);
+}
+.btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(179, 102, 230, 0.4); }
+.btn:focus-visible, .btn-ghost:focus-visible, .nav a:focus-visible { outline: 2px solid var(--code); outline-offset: 3px; }
+.btn-large { font-size: 18px; padding: 22px 48px; width: 100%; max-width: 460px; }
+.btn-small { font-size: 13px; padding: 10px 18px; box-shadow: none; }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--head); text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 16px 28px; border: 1px solid #3a3a3a; border-radius: 4px; transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { border-color: var(--code); color: var(--code); }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
+
+/* Media frames (screenshots and renders) */
+.frame {
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #111;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.frame img { width: 100%; }
+.value-table { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.value-table table { width: 100%; border-collapse: collapse; }
+.value-table th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--code); padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.value-table td { padding: 13px 20px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+.value-table td:first-child { color: var(--head); font-weight: 600; }
+.value-table td:nth-child(2) { color: #8a8a8a; }
+.value-table th:last-child { color: var(--accent); }
+.value-table td:last-child { color: var(--head); }
+.value-table + .cta-row { margin-top: 36px; }
+.badge { display: inline-block; background: var(--accent); color: #111; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; padding: 5px 12px; border-radius: 4px; }
+
+/* Hero */
+.hero { text-align: center; padding: 88px 0 64px; }
+.hero h1 { font-size: clamp(32px, 6.4vw, 70px); max-width: 920px; margin: 0 auto 24px; overflow-wrap: break-word; }
+.hero-sub { font-size: 18px; max-width: 680px; margin: 0 auto 40px; color: var(--muted); text-wrap: balance; }
+.hero-img-wrap { max-width: 900px; margin: 0 auto 40px; }
+
+kbd {
+  font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: var(--head);
+  background: #1f1f1f; border: 1px solid #333; border-bottom-width: 2px; border-radius: 4px; padding: 1px 7px;
+}
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 28px 24px; }
+.step h3 { font-size: 22px; margin: 14px 0 10px; }
+.step p { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* Specs */
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.spec { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 24px 26px; }
+.spec h3 { font-size: 22px; margin-bottom: 14px; }
+
+/* Footer */
+footer {
+  text-align: center; padding: 40px 0; border-top: 1px solid var(--line);
+  font-size: 13px; color: #666; font-family: 'JetBrains Mono', monospace;
+}
+footer a { color: #888; text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .topbar-inner > .btn { margin-left: auto; }
+  .steps, .specs { grid-template-columns: 1fr; }
+  .hero { padding: 56px 0 40px; }
+  .hero-sub { font-size: 16.5px; }
+  .btn-large { padding: 20px 24px; font-size: 16px; }
+  section { padding: 64px 0; }
+  .value-table th, .value-table td { padding: 12px; font-size: 14px; }
+  .value-table th { font-size: 10px; letter-spacing: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}
+
+/* Way back to the Eidos Edge home page, visible on every screen size */
+.home-link { display: inline-flex; align-items: center; gap: 6px; color: #9a9a9a; text-decoration: none; font-size: 13.5px; font-weight: 600;
+  border-left: 1px solid var(--line); padding-left: 16px; white-space: nowrap; transition: color .2s; }
+.home-link:hover { color: var(--accent); }
+.home-link:focus-visible { outline: 2px solid var(--code); outline-offset: 3px; }
+.home-link .short { display: none; }
+@media (max-width: 520px) { .home-link .long { display: none; } .home-link .short { display: inline; } .topbar-inner { gap: 14px; } }
+
+.hero-img-wrap { margin: 56px auto 0; }
+.hero .badge { margin-bottom: 22px; }
+.step h3 { margin-top: 0; }
+.spec p { color: #c8c8c8; margin: 0; }
+
+/* Waitlist */
+.waitlist { text-align: center; }
+.waitlist h2 { font-size: clamp(30px, 4.4vw, 42px); margin-bottom: 14px; }
+.waitlist > p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
+.waitlist .date { color: var(--head); font-weight: 700; font-size: 18px; }
+.wait-form { display: flex; gap: 10px; max-width: 520px; margin: 0 auto; }
+.wait-form input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid #3a3a3a; border-radius: 4px;
+  background: #0d0d0d; color: var(--head); font: inherit; }
+.wait-form input::placeholder { color: #8a8a8a; }
+.wait-form input:focus { outline: 2px solid var(--code); outline-offset: 1px; }
+.wait-form .btn { padding: 0 28px; min-height: 52px; }
+@media (max-width: 520px) { .wait-form { flex-direction: column; } }
+</style>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "44709f751491424a80f4cc6aa5ee3139"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><img src="assets/handy-logo.png" alt=""> Handy</a>
+    <a class="home-link" href="https://eidosedgestudio.com/"><span aria-hidden="true">&larr;</span><span class="long">All add-ons</span><span class="short">Home</span></a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="/handy/docs/">Docs</a>
+      <a href="/handy/bug/">Bug Report</a>
+    </nav>
+    <a href="#waitlist" class="btn btn-small">Waitlist</a>
+  </div>
+</header>
+
+<div class="page" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="badge">COMING JANUARY 1ST</span>
+    <h1>Stop fighting your tools.<br><span class="accent-text">Start hard-surface modelling.</span></h1>
+    <p class="hero-sub">Handy 1.2.0 brings CAD-grade lofting, visual mesh cleanup, and a muscle-memory Pie Menu to Blender. No bloat. Just speed. Launching January 1st, 2027.</p>
+    <div class="cta-row">
+      <a href="#waitlist" class="btn btn-large">Join the Waitlist for 20% Off</a>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="frame"><img src="assets/handy-hero.jpg" width="1920" height="960"
+           alt="Handy, the hard-surface god mode for Blender: two cut spheres glowing purple, with hands reaching in from the dark."></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-head">
+      <div class="kicker center">New in 1.2.0</div>
+      <h2>Model Faster. <span class="accent-text">Stay Clean.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>CAD-Grade Smart Loft</h3>
+        <p><b>Multi-Profile, Rails, Twist.</b> Loft through up to six profiles at once, steer the surface with rails, and turn the seam where you want it.</p>
+      </div>
+      <div class="step">
+        <h3>Smart Clean</h3>
+        <p><b>Visual topology repair, wireframe protection.</b> See overlaps and loose geometry marked on the mesh before anything changes. Wires that float on their own are kept.</p>
+      </div>
+      <div class="step">
+        <h3>Handy Pie Menu</h3>
+        <p><b>Context-sensitive.</b> Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> and flick towards a tool. The pie changes between Object Mode and Edit Mode.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section id="compare">
+    <div class="section-head">
+      <div class="kicker center">Why Handy</div>
+      <h2>Less Tool. <span class="accent-text">More Modelling.</span></h2>
+    </div>
+    <div class="value-table">
+      <table>
+        <thead><tr><th></th><th>Other Tools</th><th>Handy</th></tr></thead>
+        <tbody>
+          <tr><td>Size</td><td>Dozens of features you never open</td><td>A tight set. Each tool does one job.</td></tr>
+          <tr><td>Speed</td><td>Type a number, check it, undo, try again</td><td>Drag, watch it live, click to keep it.</td></tr>
+          <tr><td>Lofting</td><td>Guess the settings, then fix the twist</td><td>CAD-grade: up to six profiles, with rails and twist control.</td></tr>
+          <tr><td>Cleanup</td><td>Merges first, and you find out after</td><td>Marks what will go before anything changes.</td></tr>
+          <tr><td>Reach</td><td>Digging through panels and menus</td><td>One pie under your cursor, matched to your mode.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cta-row">
+      <a href="#waitlist" class="btn btn-large">Join the Waitlist for 20% Off</a>
+    </div>
+  </section>
+
+  <!-- COMPATIBILITY -->
+  <section id="compatibility">
+    <div class="section-head">
+      <div class="kicker center">Compatibility</div>
+      <h2>Works With Your Blender</h2>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <h3>Blender</h3>
+        <p>Blender 4.0 and newer &middot; tested on 4.0, 4.5, and 5.2</p>
+      </div>
+      <div class="spec">
+        <h3>Tested</h3>
+        <p>Backed by over 6,300 automated tests</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist" id="waitlist">
+    <div class="kicker center">Waitlist</div>
+    <h2>Be first to know when Handy launches.</h2>
+    <p class="date">Launching January 1st, 2027</p>
+    <p>Join the waitlist to receive an exclusive 20% launch-week discount code when we go live on January 1st.</p>
+    <form action="https://app.kit.com/forms/10322934/subscriptions" method="POST" class="wait-form">
+      <input type="email" name="email_address" placeholder="Enter your email" required aria-label="Email address" autocomplete="email">
+      <button class="btn" type="submit">Join the Waitlist</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      Created by Prasanth / Eidos Edge
+      &nbsp;|&nbsp;
+      <a href="/handy/docs/">Docs</a>
+      &nbsp;|&nbsp;
+      <a href="/handy/bug/">Bug Report</a>
+      &nbsp;|&nbsp;
+      <a href="support.html">Support</a>
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
